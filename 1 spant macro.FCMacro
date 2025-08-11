@@ -1,0 +1,19 @@
+import FreeCAD as App
+import Part
+
+doc = App.newDocument("Spant")
+
+breite = 100
+hoehe = 50
+wandstarke = 5
+
+außen = Part.makeBox(breite, wandstarke, hoehe)
+innen = Part.makeBox(breite - 2*wandstarke, wandstarke + 0.1, hoehe - 2*wandstarke)
+innen.translate(App.Vector(wandstarke, 0, wandstarke))
+
+teil = außen.cut(innen)
+
+Part.show(teil)
+
+doc.recompute()
+
